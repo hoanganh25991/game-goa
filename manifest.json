@@ -1,13 +1,13 @@
 {
   "id": "./",
   "start_url": "./",
-  "name": "GoF RPG",
-  "short_name": "GoF",
+  "name": "GoA RPG",
+  "short_name": "GoA",
   "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#ff6b35",
-  "theme_color": "#ff6b35",
-  "description": "GoF RPG — top-down action with storms, skills, and endless maps.",
+  "background_color": "#87ceeb",
+  "theme_color": "#87ceeb",
+  "description": "GoA RPG — top-down action with tempests, wind skills, and endless maps.",
   "icons": [
     {
       "src": "icon.png",

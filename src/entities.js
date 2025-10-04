@@ -447,7 +447,7 @@ export function getNearestEnemy(origin, maxDist, enemies) {
 }
 
 /**
- * World position of GoF's right hand (fire hand); fallback to chest height.
+ * World position of GoA's right hand (wind hand); fallback to chest height.
  * @param {Player} player
  * @returns {THREE.Vector3}
  */
@@ -461,7 +461,7 @@ export function handWorldPos(player) {
 }
 
 /**
- * World position of GoF's left hand.
+ * World position of GoA's left hand.
  * @param {Player} player
  * @returns {THREE.Vector3}
  */

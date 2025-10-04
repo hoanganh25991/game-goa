@@ -1,5 +1,5 @@
 /**
- * i18n utility (logic only) for GoF RPG.
+ * i18n utility (logic only) for GoA RPG.
  *
  * Behavior:
  * - Loads locale JSON files dynamically from ./locales/{lang}.json (relative to this module).
@@ -9,7 +9,7 @@
  *   are re-applied.
  */
 
-const STORAGE_KEY = "gof.lang";
+const STORAGE_KEY = "goa.lang";
 const DEFAULT_LANG = "vi";
 
 /**

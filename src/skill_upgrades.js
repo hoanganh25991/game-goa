@@ -1,7 +1,7 @@
 /**
  * src/skill_upgrades.js
  *
- * Skill upgrade system for God of Fire
+ * Skill upgrade system for God of Air
  * 
  * Features:
  * - Skills can be upgraded infinitely (no cap)
