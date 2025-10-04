@@ -1,4 +1,4 @@
-// Simple PWA Service Worker for GoF RPG
+// Simple PWA Service Worker for GoA RPG
 // - Versioned cache name for rollout/cleanup
 // - Precache core shell files (kept intentionally small)
 // - Runtime cache: cache-first for same-origin GET, network-first for navigations
@@ -56,7 +56,7 @@ self.addEventListener("activate", (event) => {
       const keys = await caches.keys();
       await Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME && key.startsWith("gof-rpg-")) {
+          if (key !== CACHE_NAME && key.startsWith("rpg-")) {
             return caches.delete(key);
           }
         })
