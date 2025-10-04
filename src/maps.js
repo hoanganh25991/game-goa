@@ -88,7 +88,7 @@ export function createMapManager() {
       enemyDmgMul: 2.3,
       enemySpeedMul: 1.12,
       enemyCountMul: 1.7,
-      desc: "An eldritch foundry where power is hammered into being. Sparks of divinity burn those who trespass.",
+      desc: "An eldritch foundry where power is hammered into being. Sparks of divinity strike those who trespass.",
       strongEnemies: ["Forge Colossus (heavy slam)", "Aether Smiths (channeling blasts)"],
       imgHint: "Square art: colossal heavenly forge, molten channels, pale-blue aura; azure-tinted foes.",
     },

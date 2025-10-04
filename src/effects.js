@@ -294,17 +294,17 @@ export class EffectsManager {
       this.queue.push({ obj: l, until: now() + life * lifeMul * FX.timeScale, fade: true, mat: m });
     }
 
-    // Fire embers and sparks along the beam
-    const emberCount = this.quality === "low" ? 3 : (this.quality === "medium" ? 5 : 8);
-    for (let i = 0; i < emberCount; i++) {
+    // Air particles and wisps along the beam
+    const particleCount = this.quality === "low" ? 3 : (this.quality === "medium" ? 5 : 8);
+    for (let i = 0; i < particleCount; i++) {
       const t = Math.random();
-      const emberPos = from.clone().lerp(to, t);
-      // Embers rise and drift randomly
-      const emberEnd = emberPos.clone().add(up.clone().multiplyScalar(0.6 + Math.random() * 1.8));
-      emberEnd.add(normal.clone().multiplyScalar((Math.random() - 0.5) * 1.2));
-      const g2 = new THREE.BufferGeometry().setFromPoints([emberPos, emberEnd]);
-      const emberColor = Math.random() > 0.6 ? 0xffaa00 : (Math.random() > 0.5 ? 0xff6600 : 0xff4500);
-      const m2 = new THREE.LineBasicMaterial({ color: normalizeColor(emberColor), transparent: true, opacity: 0.75 });
+      const particlePos = from.clone().lerp(to, t);
+      // Particles rise and drift randomly
+      const particleEnd = particlePos.clone().add(up.clone().multiplyScalar(0.6 + Math.random() * 1.8));
+      particleEnd.add(normal.clone().multiplyScalar((Math.random() - 0.5) * 1.2));
+      const g2 = new THREE.BufferGeometry().setFromPoints([particlePos, particleEnd]);
+      const particleColor = Math.random() > 0.6 ? 0xc8f0ff : (Math.random() > 0.5 ? 0x87ceeb : 0xadd8e6);
+      const m2 = new THREE.LineBasicMaterial({ color: normalizeColor(particleColor), transparent: true, opacity: 0.75 });
       const l2 = new THREE.Line(g2, m2);
       this.transient.add(l2);
       const lifeMul = this.quality === "low" ? 0.7 : (this.quality === "medium" ? 0.85 : 1);

@@ -50,6 +50,10 @@ export const COLOR = {
   zephyr: 0xadd8e6,      // Light blue zephyr
   mist: 0xd3d3d3,        // Light gray mist
   cloud: 0xe6f2ff,       // Very pale blue cloud
+  
+  // Backward compatibility aliases (old fire theme names → air theme colors)
+  ember: 0xc8f0ff,       // Was orange ember, now wind cyan
+  midFire: 0x87ceeb,     // Was mid fire, now sky blue
 };
 
 export const WORLD = {

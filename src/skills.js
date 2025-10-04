@@ -1033,7 +1033,7 @@ export class SkillsSystem {
     const radius = Math.max(10, SK.radius || 26);
     const dmg = this.scaleSkillDamage(SK.dmg || 16);
     const anchor = this.player.pos().clone();
-    // schedule a fire image that periodically burns nearby enemies
+    // schedule an air image that periodically damages nearby enemies with wind
     this.clones.push({ until: now() + duration, next: 0, rate, radius, dmg, pos: anchor, shook: false });
     try { this.effects.spawnHandFlash(this.player); audio.sfx("aura_on"); } catch(e) {}
     try {

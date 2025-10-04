@@ -1,6 +1,6 @@
-# GoF RPG (Three.js Top‑Down Action/RTS‑like Prototype)
+# GoA RPG (Three.js Top‑Down Action/RTS‑like Prototype)
 
-A lightweight prototype featuring DOTA‑style controls, electric abilities, simple AI, HUD/minimap, portals/recall, and a village regen zone — implemented as modular ES modules with Three.js.
+A lightweight prototype featuring DOTA‑style controls, wind abilities, simple AI, HUD/minimap, portals/recall, and a village regen zone — implemented as modular ES modules with Three.js.
 
 ## Overview
 
@@ -37,13 +37,14 @@ Then open:
 
 ## Gameplay Overview
 
-- Player (GoF) moves with RTS‑style orders and auto‑attacks when in range.
+- Player (GoA) moves with RTS‑style orders and auto‑attacks when in range.
 - Enemies aggro, chase, attack, or wander when idle.
-- Four skills with cooldowns and mana:
-  - Q Chain Lightning (chains targets in range)
-  - W Lightning AOE (damages + applies slow)
-  - E Static Field Aura (periodic ticks, drains mana)
-  - R Thunderstorm (random strikes over time)
+- Multiple air-themed skills with cooldowns and mana:
+  - Wind Chain (chains targets in range)
+  - Cyclone Strike (damages + applies slow)
+  - Tempest Aura (periodic ticks, drains mana)
+  - Gale Storm (random strikes over time)
+  - And many more wind-based abilities
 - HUD shows HP/MP/XP/Level; cooldown wedges display time remaining.
 - Minimap shows player, enemies, village ring, and portals.
 - Recall (B) spawns a return portal; click it to travel to the village; regen is boosted in the village ring.

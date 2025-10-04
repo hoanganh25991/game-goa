@@ -91,17 +91,17 @@
     "no": "Không"
   },
   "intro": {
-    "tagline": "Thần lửa thức tỉnh."
+    "tagline": "Phong thần thức tỉnh."
   },
   "flash": {
-    "title": "Đang tải Thần Lửa — Mãi Đỉnh",
-    "desc": "Chuẩn bị trải nghiệm lửa…",
+    "title": "Đang tải Phong Thần — Mãi Đỉnh",
+    "desc": "Chuẩn bị trải nghiệm gió bão…",
     "note": "Đang tải mô-đun…",
-    "motto": "Thần Lửa — Mãi Đỉnh"
+    "motto": "Phong Thần — Mãi Đỉnh"
   },
   "start": {
-    "title": "Hành trình của Thần Lửa",
-    "story": "Thế giới chìm trong u ám. Những bóng đêm thức tỉnh; chỉ một vị thần có thể triệu hồi ngọn lửa. Hãy dẫn GoF — vị thần lửa — qua rừng hoang, làng mạc đổ nát và chiến trường, tiêu diệt lũ quái và khôi phục trật tự."
+    "title": "Hành trình của Phong Thần",
+    "story": "Thế giới chìm trong u ám. Những bóng đêm thức tỉnh; chỉ một vị thần có thể triệu hồi gió bão. Hãy dẫn GoA — vị phong thần — qua rừng hoang, làng mạc đổ nát và chiến trường, tiêu diệt lũ quái và khôi phục trật tự."
   },
   "guide": {
     "button": "👋 Hướng dẫn",
@@ -221,7 +221,7 @@
       "buff": "Tạm thời tăng sát thương và tốc độ.",
       "dash": "Lướt nhanh về phía trước.",
       "blink": "Dịch chuyển tới hướng/điểm.",
-      "clone": "Triệu hồi ảnh lửa thiêu đốt kẻ địch định kỳ.",
+      "clone": "Triệu hồi ảnh gió tấn công kẻ địch định kỳ.",
       "shield": "Giảm sát thương nhận vào trong thời gian ngắn; có thể grant miễn nhiễm tạm thời."
     },
     "stats": {

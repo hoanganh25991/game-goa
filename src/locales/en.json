@@ -221,7 +221,7 @@
       "buff": "Temporarily increases damage and speed.",
       "dash": "Quickly dash forward.",
       "blink": "Teleport toward direction/point.",
-      "clone": "Summons a fire image that periodically burns nearby foes.",
+      "clone": "Summons an air image that periodically damages nearby foes with wind.",
       "shield": "Reduces incoming damage for a short time; may grant brief invulnerability on cast."
     },
     "stats": {
