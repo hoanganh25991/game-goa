@@ -783,7 +783,7 @@ export class SkillsSystem {
     try { this.effects.spawnRingPulse(center, Math.max(6, (SK.radius || 12) * 0.85), fx.ring, 0.6, 1.4, 0.5); } catch (_) {}
 
     const rate = Math.max(0, (SK.strikes || 8) / Math.max(0.1, (SK.duration || 7)));
-    const strikeRadius = SK.strikeRadius || ((SK.id === "fire_dome" || SK.id === "meteor_storm") ? 3.0 : 2.5);
+    const strikeRadius = SK.strikeRadius || ((SK.id === "wind_dome" || SK.id === "cyclone_storm") ? 3.0 : 2.5);
     const dmg = this.scaleSkillDamage(SK.dmg || 0);
 
     // Accumulator-based scheduling

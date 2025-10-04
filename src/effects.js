@@ -312,33 +312,46 @@ export class EffectsManager {
     }
   }
 
-  spawnArcNoisePath(from, to, color = 0xff6347, life = 0.08, passes = 2) {
+  // Turbulent wind path with multiple passes for chaotic air flow
+  generateTurbulentPath(from, to, color = COLOR.air, life = 0.08, passes = 2) {
     for (let i = 0; i < passes; i++) {
-      this.spawnFireStream(from, to, color, life, 6, 0.2);
+      this.generateWindStream(from, to, color, life, 6, 0.2);
     }
+  }
+  
+  // Legacy alias for compatibility
+  spawnArcNoisePath(from, to, color = COLOR.air, life = 0.08, passes = 2) {
+    return this.generateTurbulentPath(from, to, color, life, passes);
   }
 
   // ----- Impact helpers -----
-  spawnHitDecal(center, color = 0xff6347) {
-    const ring = createGroundRing(0.2, 0.55, color, 0.5);
+  // Air impact ripple on ground
+  generateImpactRipple(center, color = COLOR.air) {
+    const ring = createGroundRing(0.2, 0.55, color, 0.4);
     ring.position.set(center.x, 0.02, center.z);
     this.indicators.add(ring);
     this.queue.push({ obj: ring, until: now() + 0.22 * FX.timeScale, fade: true, mat: ring.material, scaleRate: 1.3 });
   }
+  
+  // Legacy alias for compatibility
+  spawnHitDecal(center, color = COLOR.air) {
+    return this.generateImpactRipple(center, color);
+  }
 
-  spawnStrike(point, radius = 2, color = COLOR.fire) {
-    // FIRE PILLAR: Multiple layered beams erupting from ground with gradient colors
-    const fireColors = [
-      0xffff00,  // Bright yellow core
-      0xffaa00,  // Yellow-orange
-      0xff6600,  // Orange
-      0xff4500,  // Orange-red outer
+  // AIR BURST: Expanding gust of wind with swirling air particles
+  emitGustBurst(point, radius = 2, color = COLOR.air) {
+    // AIR GUST: Multiple layered wind streams erupting from ground with gradient colors
+    const airColors = [
+      0xffffff,  // Bright white core
+      0xc8f0ff,  // Pale cyan
+      0xadd8e6,  // Light blue
+      0x87ceeb,  // Sky blue outer
     ];
     
-    const pillarPasses = this.quality === "low" ? 2 : (this.quality === "medium" ? 3 : 4);
+    const gustPasses = this.quality === "low" ? 2 : (this.quality === "medium" ? 3 : 4);
     
-    // Main fire pillar with multiple passes for thickness
-    for (let i = 0; i < pillarPasses; i++) {
+    // Main air gust with multiple passes for wind volume
+    for (let i = 0; i < gustPasses; i++) {
       const from = point.clone().add(new THREE.Vector3(
         (Math.random() - 0.5) * 0.3 * i, 
         0.1, 
@@ -349,11 +362,11 @@ export class EffectsManager {
         6 + Math.random() * 2, 
         (Math.random() - 0.5) * 0.5 * i
       ));
-      const pillarColor = fireColors[Math.min(i, fireColors.length - 1)];
-      this.spawnBeam(from, to, pillarColor, 0.15);
+      const gustColor = airColors[Math.min(i, airColors.length - 1)];
+      this.castZephyrSurge(from, to, gustColor, 0.15);
     }
 
-    // Explosive radial fire bursts (outward and upward like volcanic eruption)
+    // Radial wind bursts (outward and upward like pressure wave)
     const burstCount = this.quality === "low" ? 3 : (this.quality === "medium" ? 6 : 8);
     for (let i = 0; i < burstCount; i++) {
       const ang = (i / burstCount) * Math.PI * 2 + Math.random() * 0.5;
@@ -363,32 +376,37 @@ export class EffectsManager {
         0.8 + Math.random() * 1.5, 
         Math.sin(ang) * r
       ));
-      const burstColor = Math.random() > 0.5 ? 0xffaa00 : 0xff6600;
-      this.spawnBeam(point.clone().add(new THREE.Vector3(0, 0.2, 0)), p2, burstColor, 0.12);
+      const burstColor = Math.random() > 0.5 ? 0xc8f0ff : 0xadd8e6;
+      this.castZephyrSurge(point.clone().add(new THREE.Vector3(0, 0.2, 0)), p2, burstColor, 0.12);
     }
     
-    // Fire embers shooting upward from impact point
-    const emberCount = this.quality === "low" ? 4 : (this.quality === "medium" ? 8 : 12);
-    for (let i = 0; i < emberCount; i++) {
+    // Air particles drifting upward from impact point
+    const particleCount = this.quality === "low" ? 4 : (this.quality === "medium" ? 8 : 12);
+    for (let i = 0; i < particleCount; i++) {
       const ang = Math.random() * Math.PI * 2;
       const r = Math.random() * radius * 0.5;
-      const emberStart = point.clone().add(new THREE.Vector3(
+      const particleStart = point.clone().add(new THREE.Vector3(
         Math.cos(ang) * r, 
         0.1, 
         Math.sin(ang) * r
       ));
-      const emberEnd = emberStart.clone().add(new THREE.Vector3(
+      const particleEnd = particleStart.clone().add(new THREE.Vector3(
         (Math.random() - 0.5) * 1.5,
         2 + Math.random() * 3,
         (Math.random() - 0.5) * 1.5
       ));
-      const emberColor = Math.random() > 0.6 ? 0xffff00 : (Math.random() > 0.5 ? 0xffaa00 : 0xff6600);
-      this.spawnBeam(emberStart, emberEnd, emberColor, 0.1 + Math.random() * 0.1);
+      const particleColor = Math.random() > 0.6 ? 0xffffff : (Math.random() > 0.5 ? 0xc8f0ff : 0xadd8e6);
+      this.castZephyrSurge(particleStart, particleEnd, particleColor, 0.1 + Math.random() * 0.1);
     }
   }
   
-  // Expanding ground ring pulse (scales and fades)
-  spawnRingPulse(center, radius = 6, color = COLOR.fire, duration = 0.35, width = 0.6, opacity = 0.55) {
+  // Legacy alias for compatibility
+  spawnStrike(point, radius = 2, color = COLOR.air) {
+    return this.emitGustBurst(point, radius, color);
+  }
+  
+  // Expanding aerial shockwave ring (scales and fades) - air pressure wave
+  emitAerialShockwave(center, radius = 6, color = COLOR.air, duration = 0.35, width = 0.6, opacity = 0.45) {
     try {
       const ring = createGroundRing(Math.max(0.05, radius - width * 0.5), radius + width * 0.5, color, opacity);
       ring.position.set(center.x, 0.02, center.z);
@@ -397,9 +415,14 @@ export class EffectsManager {
       this.queue.push({ obj: ring, until: now() + duration * FX.timeScale, fade: true, mat: ring.material, scaleRate: 1.0 });
     } catch (_) {}
   }
+  
+  // Legacy alias for compatibility
+  spawnRingPulse(center, radius = 6, color = COLOR.air, duration = 0.35, width = 0.6, opacity = 0.45) {
+    return this.emitAerialShockwave(center, radius, color, duration, width, opacity);
+  }
 
-  // Cage of vertical bars for "Fire Prison" and similar effects
-  spawnCage(center, radius = 12, color = COLOR.fire, duration = 0.6, bars = 12, height = 2.2) {
+  // Vortex cage of swirling air columns for "Wind Prison" and similar effects
+  generateJetstreamBarrier(center, radius = 12, color = COLOR.air, duration = 0.6, bars = 12, height = 2.2) {
     try {
       const g = new THREE.Group();
       const mats = [];
@@ -412,14 +435,14 @@ export class EffectsManager {
         const x = center.x + Math.cos(ang) * r;
         const z = center.z + Math.sin(ang) * r;
         const geo = new THREE.CylinderGeometry(0.06, 0.06, h, 6);
-        const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.85 });
+        const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.65 });
         const m = new THREE.Mesh(geo, mat);
         m.position.set(x, yMid, z);
         g.add(m);
         mats.push(mat);
       }
-      // Ground ring tying the cage together
-      const baseRing = createGroundRing(Math.max(0.2, r - 0.25), r + 0.25, col, 0.4);
+      // Ground ring tying the barrier together
+      const baseRing = createGroundRing(Math.max(0.2, r - 0.25), r + 0.25, col, 0.3);
       baseRing.position.set(center.x, 0.02, center.z);
       g.add(baseRing);
       mats.push(baseRing.material);
@@ -428,11 +451,16 @@ export class EffectsManager {
       this.queue.push({ obj: g, until: now() + duration * FX.timeScale, fade: true, mats });
     } catch (_) {}
   }
+  
+  // Legacy alias for compatibility
+  spawnCage(center, radius = 12, color = COLOR.air, duration = 0.6, bars = 12, height = 2.2) {
+    return this.generateJetstreamBarrier(center, radius, color, duration, bars, height);
+  }
 
-  // Shield bubble that follows an entity and gently pulses
-  spawnShieldBubble(entity, color = COLOR.fire, duration = 6, radius = 1.7) {
+  // Zephyr aura bubble that follows an entity and gently pulses with wind
+  generateZephyrAura(entity, color = COLOR.air, duration = 6, radius = 1.7) {
     try {
-      const mat = new THREE.MeshBasicMaterial({ color: normalizeColor(color), transparent: true, opacity: 0.22, wireframe: true });
+      const mat = new THREE.MeshBasicMaterial({ color: normalizeColor(color), transparent: true, opacity: 0.18, wireframe: true });
       const bubble = new THREE.Mesh(new THREE.SphereGeometry(radius, 24, 16), mat);
       const p = entity.pos();
       bubble.position.set(p.x, 1.1, p.z);
@@ -450,24 +478,34 @@ export class EffectsManager {
       });
     } catch (_) {}
   }
+  
+  // Legacy alias for compatibility
+  spawnShieldBubble(entity, color = COLOR.air, duration = 6, radius = 1.7) {
+    return this.generateZephyrAura(entity, color, duration, radius);
+  }
 
-  // Storm cloud disc hovering over an area (rotates and fades)
-  spawnStormCloud(center, radius = 12, color = COLOR.fire, duration = 6, height = 3.6) {
+  // Cyclone vortex disc hovering over an area (rotates and fades) - swirling air current
+  createCyclone(center, radius = 12, color = COLOR.air, duration = 6, height = 3.6) {
     try {
       const thick = Math.max(0.6, radius * 0.08);
       const torus = new THREE.Mesh(
         new THREE.TorusGeometry(Math.max(2, radius * 0.8), thick * 0.5, 12, 32),
-        new THREE.MeshBasicMaterial({ color: normalizeColor(color), transparent: true, opacity: 0.18 })
+        new THREE.MeshBasicMaterial({ color: normalizeColor(color), transparent: true, opacity: 0.15 })
       );
       torus.position.set(center.x, height, center.z);
-      torus.rotation.x = Math.PI / 2; // lie flat like a cloud disc
+      torus.rotation.x = Math.PI / 2; // lie flat like a cyclone disc
       this.transient.add(torus);
       this.queue.push({ obj: torus, until: now() + duration * FX.timeScale, fade: true, mat: torus.material, spinRate: 0.6 });
     } catch (_) {}
   }
+  
+  // Legacy alias for compatibility
+  spawnStormCloud(center, radius = 12, color = COLOR.air, duration = 6, height = 3.6) {
+    return this.createCyclone(center, radius, color, duration, height);
+  }
 
-  // Orbiting energy orbs around an entity for a short duration
-  spawnOrbitingOrbs(entity, color = COLOR.fire, opts = {}) {
+  // Orbiting air wisps around an entity for a short duration
+  generateWindWisps(entity, color = COLOR.air, opts = {}) {
     try {
       const count = Math.max(1, opts.count ?? 4);
       const r = Math.max(0.4, opts.radius ?? 1.2);
@@ -480,7 +518,7 @@ export class EffectsManager {
       for (let i = 0; i < count; i++) {
         const orb = new THREE.Mesh(
           new THREE.SphereGeometry(size, 10, 10),
-          new THREE.MeshBasicMaterial({ color: normalizeColor(color), transparent: true, opacity: 0.9 })
+          new THREE.MeshBasicMaterial({ color: normalizeColor(color), transparent: true, opacity: 0.7 })
         );
         group.add(orb);
         children.push(orb);
@@ -501,28 +539,44 @@ export class EffectsManager {
       });
     } catch (_) {}
   }
+  
+  // Legacy alias for compatibility
+  spawnOrbitingOrbs(entity, color = COLOR.air, opts = {}) {
+    return this.generateWindWisps(entity, color, opts);
+  }
 
-  spawnHandFlash(player, left = false) {
+  // Air wisp flash at hand position
+  generateHandGust(player, left = false) {
     const p = left ? leftHandWorldPos(player) : handWorldPos(player);
     const s = new THREE.Mesh(
       new THREE.SphereGeometry(0.28, 12, 12),
-      new THREE.MeshBasicMaterial({ color: 0xff6347, transparent: true, opacity: 0.9 })
+      new THREE.MeshBasicMaterial({ color: COLOR.air, transparent: true, opacity: 0.7 })
     );
     s.position.copy(p);
     this.transient.add(s);
     this.queue.push({ obj: s, until: now() + 0.12 * FX.timeScale, fade: true, mat: s.material, scaleRate: 1.8 });
   }
+  
+  // Legacy alias for compatibility
+  spawnHandFlash(player, left = false) {
+    return this.generateHandGust(player, left);
+  }
 
-  // Colored variant for skill-tinted flashes
-  spawnHandFlashColored(player, color = 0xff6347, left = false) {
+  // Colored variant for skill-tinted air wisps
+  generateHandGustColored(player, color = COLOR.air, left = false) {
     const p = left ? leftHandWorldPos(player) : handWorldPos(player);
     const s = new THREE.Mesh(
       new THREE.SphereGeometry(0.28, 12, 12),
-      new THREE.MeshBasicMaterial({ color: normalizeColor(color), transparent: true, opacity: 0.95 })
+      new THREE.MeshBasicMaterial({ color: normalizeColor(color), transparent: true, opacity: 0.75 })
     );
     s.position.copy(p);
     this.transient.add(s);
     this.queue.push({ obj: s, until: now() + 0.14 * FX.timeScale, fade: true, mat: s.material, scaleRate: 2.0 });
+  }
+  
+  // Legacy alias for compatibility
+  spawnHandFlashColored(player, color = COLOR.air, left = false) {
+    return this.generateHandGustColored(player, color, left);
   }
 
   /**
@@ -577,8 +631,8 @@ export class EffectsManager {
     });
   }
 
-  // Hand crackle sparks around hand anchor (fire embers/sparks)
-  spawnHandCrackle(player, left = false, strength = 1) {
+  // Hand wind swirls around hand anchor (air wisps/currents)
+  generateHandWindSwirl(player, left = false, strength = 1) {
     if (!player) return;
     const origin = left ? leftHandWorldPos(player) : handWorldPos(player);
     const qMul = this.quality === "low" ? 0.4 : (this.quality === "medium" ? 0.6 : 1);
@@ -587,17 +641,168 @@ export class EffectsManager {
       const dir = new THREE.Vector3((Math.random() - 0.5), (Math.random() - 0.2), (Math.random() - 0.5)).normalize();
       const len = 0.35 + Math.random() * 0.5 * strength;
       const to = origin.clone().add(dir.multiplyScalar(len));
-      // Fire sparks/embers
-      this.spawnBeam(origin.clone(), to, 0xff6347, 0.06);
+      // Air wisps/currents
+      this.castZephyrSurge(origin.clone(), to, COLOR.air, 0.06);
     }
   }
+  
+  // Legacy alias for compatibility
+  spawnHandCrackle(player, left = false, strength = 1) {
+    return this.generateHandWindSwirl(player, left, strength);
+  }
 
-  // Short arc connecting both hands (fire stream between hands)
-  spawnHandLink(player, life = 0.08) {
+  // Short arc connecting both hands (wind stream between hands)
+  generateHandWindLink(player, life = 0.08) {
     if (!player) return;
     const a = handWorldPos(player);
     const b = leftHandWorldPos(player);
-    this.spawnFireStreamAuto(a, b, 0xff6347, life);
+    this.generateWindStream(a, b, COLOR.air, life);
+  }
+  
+  // Legacy alias for compatibility
+  spawnHandLink(player, life = 0.08) {
+    return this.generateHandWindLink(player, life);
+  }
+
+  // ----- Advanced Air Effects -----
+  
+  // Wind trail following hero movement (for dash skills)
+  generateWindTrail(from, to, color = COLOR.air, duration = 0.5) {
+    const dir = this._tmpVecA.copy(to).sub(this._tmpVecB.copy(from));
+    const length = dir.length();
+    const segments = Math.max(4, Math.round(length * 2));
+    
+    // Create flowing wind ribbon
+    const points = [];
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments;
+      const p = this._tmpVecC.copy(from).lerp(this._tmpVecD.copy(to), t);
+      // Add slight wave to trail
+      p.y += Math.sin(t * Math.PI * 2) * 0.2;
+      points.push(p.clone());
+    }
+    
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    const material = new THREE.LineBasicMaterial({ 
+      color: normalizeColor(color), 
+      transparent: true, 
+      opacity: 0.6 
+    });
+    const line = new THREE.Line(geometry, material);
+    this.transient.add(line);
+    this.queue.push({ obj: line, until: now() + duration * FX.timeScale, fade: true, mat: material });
+  }
+  
+  // Pressure wave rippling along ground
+  ripplePressureWave(center, radius = 8, color = COLOR.air, duration = 0.6) {
+    const rings = this.quality === "low" ? 2 : (this.quality === "medium" ? 3 : 4);
+    for (let i = 0; i < rings; i++) {
+      setTimeout(() => {
+        this.emitAerialShockwave(center, radius * 0.3, color, duration * 0.8, 0.4, 0.35);
+      }, i * 150);
+    }
+  }
+  
+  // Downward air surge from above (skyfall current)
+  invokeSkyfallCurrent(center, radius = 3, color = COLOR.air, height = 12) {
+    const beamCount = this.quality === "low" ? 4 : (this.quality === "medium" ? 6 : 8);
+    for (let i = 0; i < beamCount; i++) {
+      const ang = (i / beamCount) * Math.PI * 2;
+      const r = Math.random() * radius;
+      const from = new THREE.Vector3(
+        center.x + Math.cos(ang) * r,
+        height,
+        center.z + Math.sin(ang) * r
+      );
+      const to = new THREE.Vector3(
+        center.x + Math.cos(ang) * r * 0.5,
+        0.1,
+        center.z + Math.sin(ang) * r * 0.5
+      );
+      this.generateWindStream(from, to, color, 0.3, 8, 0.4);
+    }
+    // Ground impact ring
+    this.emitAerialShockwave(center, radius, color, 0.4, 0.5, 0.5);
+  }
+  
+  // Apply drift state visual (floating/suspended effect)
+  applyDriftState(entity, color = COLOR.air, duration = 2) {
+    if (!entity) return;
+    // Floating particles around entity
+    this.generateWindWisps(entity, color, { count: 6, radius: 1.5, duration, size: 0.12, rate: 3 });
+    // Subtle upward wind streams
+    const p = entity.pos();
+    for (let i = 0; i < 3; i++) {
+      const ang = (i / 3) * Math.PI * 2;
+      const from = p.clone().add(new THREE.Vector3(Math.cos(ang) * 0.8, 0, Math.sin(ang) * 0.8));
+      const to = from.clone().add(new THREE.Vector3(0, 2, 0));
+      this.castZephyrSurge(from, to, color, 0.2);
+    }
+  }
+  
+  // Eye of the Storm ultimate effect
+  spawnEyeOfStorm(center, radius = 15, color = COLOR.air, duration = 5) {
+    // Central vortex column
+    this.createCyclone(center, radius * 0.6, color, duration, 4);
+    
+    // Outer swirling wind streams
+    const streamCount = this.quality === "low" ? 8 : (this.quality === "medium" ? 12 : 16);
+    const interval = setInterval(() => {
+      for (let i = 0; i < 2; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const r = radius * (0.7 + Math.random() * 0.3);
+        const from = new THREE.Vector3(
+          center.x + Math.cos(ang) * r,
+          Math.random() * 3,
+          center.z + Math.sin(ang) * r
+        );
+        const to = new THREE.Vector3(
+          center.x + Math.cos(ang + Math.PI * 0.3) * r * 0.5,
+          Math.random() * 4,
+          center.z + Math.sin(ang + Math.PI * 0.3) * r * 0.5
+        );
+        this.generateWindStream(from, to, color, 0.4, 6, 0.8);
+      }
+    }, 200);
+    
+    setTimeout(() => clearInterval(interval), duration * 1000);
+    
+    // Ground pressure rings pulsing
+    for (let i = 0; i < duration * 2; i++) {
+      setTimeout(() => {
+        this.emitAerialShockwave(center, radius * 0.8, color, 0.5, 0.8, 0.3);
+      }, i * 500);
+    }
+  }
+  
+  // Drift form ultimate - continuous flowing aura
+  invokeDriftForm(entity, color = COLOR.air, duration = 5) {
+    if (!entity) return;
+    // Continuous wind aura
+    this.generateZephyrAura(entity, color, duration, 2.2);
+    
+    // Flowing wind trails that follow movement
+    const interval = setInterval(() => {
+      if (!entity || !entity.alive) {
+        clearInterval(interval);
+        return;
+      }
+      const p = entity.pos();
+      const offset = new THREE.Vector3(
+        (Math.random() - 0.5) * 2,
+        Math.random() * 2,
+        (Math.random() - 0.5) * 2
+      );
+      const from = p.clone().add(offset);
+      const to = from.clone().add(new THREE.Vector3(
+        (Math.random() - 0.5) * 1.5,
+        Math.random() * 1.5,
+        (Math.random() - 0.5) * 1.5
+      ));
+      this.castZephyrSurge(from, to, color, 0.3);
+    }, 100);
+    
+    setTimeout(() => clearInterval(interval), duration * 1000);
   }
 
   // ----- Frame update -----
@@ -635,7 +840,7 @@ export class EffectsManager {
         const wobble = Math.sin(t * 15) * 0.1;
         e.obj.position.y += wobble;
         
-        // Spawn fire trail particles
+        // Spawn air trail particles
         if (e.trail && this.quality !== "low" && Math.random() > 0.6) {
           const trailPos = e.obj.position.clone();
           const trailEnd = trailPos.clone().add(new THREE.Vector3(
@@ -643,7 +848,7 @@ export class EffectsManager {
             -0.2 - Math.random() * 0.3,
             (Math.random() - 0.5) * 0.3
           ));
-          this.spawnBeam(trailPos, trailEnd, e.trailColor || COLOR.fire, 0.08);
+          this.castZephyrSurge(trailPos, trailEnd, e.trailColor || COLOR.air, 0.08);
         }
         
         // Check if reached destination
