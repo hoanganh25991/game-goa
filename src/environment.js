@@ -143,17 +143,17 @@ export function initEnvironment(scene, options = {}) {
 
     const h = 1.6 + Math.random() * 1.2;
     const trunkGeo = new THREE.CylinderGeometry(0.12 * (0.85 + Math.random() * 0.6), 0.12 * (0.85 + Math.random() * 0.6), h * 0.45, 6);
-    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x2a1a12 });
+    const trunkMat = new THREE.MeshStandardMaterial({ color: 0x8ba3b5 }); // AIR THEME: Light steel blue trunk
     const trunk = new THREE.Mesh(trunkGeo, trunkMat);
     trunk.position.y = h * 0.225;
     trunk.castShadow = true;
     g.add(trunk);
 
     const foliageGeo = new THREE.ConeGeometry(h * 0.6, h * 0.9, 8);
-    // shift foliage color toward cool blue/cyan to match air theme
-    const hueBase = 0.55 + (Math.random() - 0.5) * 0.04;
+    // AIR THEME: Pale blue foliage with slight variation
+    const hueBase = 0.55 + (Math.random() - 0.5) * 0.04; // Cyan-blue range
     const foliageMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color().setHSL(hueBase, 0.45 + Math.random() * 0.15, 0.35 + Math.random() * 0.08)
+      color: new THREE.Color().setHSL(hueBase, 0.35 + Math.random() * 0.15, 0.65 + Math.random() * 0.15) // Lighter, airier
     });
     const foliage = new THREE.Mesh(foliageGeo, foliageMat);
     foliage.position.y = h * 0.9;
@@ -173,7 +173,7 @@ export function initEnvironment(scene, options = {}) {
   function createRock() {
     const s = 0.6 + Math.random() * 1.4;
     const geo = new THREE.DodecahedronGeometry(s, 0);
-    const mat = new THREE.MeshStandardMaterial({ color: 0x3a2520 });
+    const mat = new THREE.MeshStandardMaterial({ color: 0x9ca3af }); // AIR THEME: Gray wind-carved stone
     const m = new THREE.Mesh(geo, mat);
     m.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
     m.castShadow = true;
@@ -182,10 +182,10 @@ export function initEnvironment(scene, options = {}) {
 
   function createFlower() {
     const g = new THREE.Group();
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.24), new THREE.MeshStandardMaterial({ color: 0x4a2a1a }));
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.24), new THREE.MeshStandardMaterial({ color: 0x8ba3b5 })); // AIR THEME: Light steel blue stem
     stem.position.y = 0.12;
     g.add(stem);
-    const petal = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), new THREE.MeshStandardMaterial({ color: 0xff6347, emissive: 0xff4500 }));
+    const petal = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), new THREE.MeshStandardMaterial({ color: 0xc8f0ff, emissive: 0x87ceeb })); // AIR THEME: Pale cyan with sky blue glow
     petal.position.y = 0.28;
     g.add(petal);
     g.scale.setScalar(0.9 + Math.random() * 0.6);
@@ -207,28 +207,28 @@ export function initEnvironment(scene, options = {}) {
   }
 
   // Scatter props via InstancedMesh batching (reduce draw calls significantly)
-  // Trees: trunk + foliage instanced
+  // Trees: trunk + foliage instanced - AIR THEME
   const trunkGeo = new THREE.CylinderGeometry(0.12, 0.12, 1, 6);
-  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x2a1a12 });
+  const trunkMat = new THREE.MeshStandardMaterial({ color: 0x8ba3b5 }); // AIR THEME: Light steel blue
   const foliageGeo = new THREE.ConeGeometry(1, 1, 8);
-  const foliageMat = new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(0.05, 0.7, 0.27) });
+  const foliageMat = new THREE.MeshStandardMaterial({ color: 0xb0c4de }); // AIR THEME: Pale blue (wind-swept)
 
   const trunkInst = new THREE.InstancedMesh(trunkGeo, trunkMat, cfg.treeCount);
   const foliageInst = new THREE.InstancedMesh(foliageGeo, foliageMat, cfg.treeCount);
   trunkInst.castShadow = true; trunkInst.receiveShadow = true;
   foliageInst.castShadow = true; foliageInst.receiveShadow = true;
 
-  // Rocks
+  // Rocks - AIR THEME: Wind-carved stones
   const rockGeo = new THREE.DodecahedronGeometry(1, 0);
-  const rockMat = new THREE.MeshStandardMaterial({ color: 0x3a2520 });
+  const rockMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af }); // AIR THEME: Gray stone
   const rockInst = new THREE.InstancedMesh(rockGeo, rockMat, cfg.rockCount);
   rockInst.castShadow = true; rockInst.receiveShadow = true;
 
-  // Flowers (stems + petals)
+  // Flowers (stems + petals) - AIR THEME: Pale sky flowers
   const stemGeo = new THREE.CylinderGeometry(0.02, 0.02, 1);
-  const stemMat = new THREE.MeshStandardMaterial({ color: 0x4a2a1a });
+  const stemMat = new THREE.MeshStandardMaterial({ color: 0x8ba3b5 }); // AIR THEME: Light steel blue stem
   const petalGeo = new THREE.SphereGeometry(1, 6, 6);
-  const petalMat = new THREE.MeshStandardMaterial({ color: 0xff6347, emissive: 0xff4500 });
+  const petalMat = new THREE.MeshStandardMaterial({ color: 0xc8f0ff, emissive: 0x87ceeb }); // AIR THEME: Pale cyan with sky blue glow
   const stemInst = new THREE.InstancedMesh(stemGeo, stemMat, cfg.flowerCount);
   const petalInst = new THREE.InstancedMesh(petalGeo, petalMat, cfg.flowerCount);
 

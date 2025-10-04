@@ -572,7 +572,7 @@ export function createCypressTree() {
   const trunkH = 1.6 + Math.random() * 0.8;
   const trunk = new THREE.Mesh(
     new THREE.CylinderGeometry(0.06, 0.08, trunkH, 6),
-    new THREE.MeshStandardMaterial({ color: 0x2a1a12 }) // Burnt wood for fire theme
+    new THREE.MeshStandardMaterial({ color: 0x8ba3b5 }) // AIR THEME: Light steel blue trunk
   );
   trunk.position.y = trunkH / 2;
   g.add(trunk);
@@ -582,7 +582,7 @@ export function createCypressTree() {
     const h = 1.0 + (levels - i) * 0.5;
     const cone = new THREE.Mesh(
       new THREE.ConeGeometry(0.4 + (levels - i) * 0.18, h, 8),
-      new THREE.MeshStandardMaterial({ color: 0x8f4a3c }) // Burnt orange-red foliage for fire theme
+      new THREE.MeshStandardMaterial({ color: 0xb0c4de }) // AIR THEME: Pale blue foliage (wind-swept)
     );
     cone.position.y = trunkH + (i * h * 0.55);
     g.add(cone);
@@ -597,12 +597,12 @@ export function createOliveTree() {
   const trunkH = 1.3 + Math.random() * 0.7;
   const trunk = new THREE.Mesh(
     new THREE.CylinderGeometry(0.12, 0.16, trunkH, 8),
-    new THREE.MeshStandardMaterial({ color: 0x4a2a1a }) // Burnt brown trunk for fire theme
+    new THREE.MeshStandardMaterial({ color: 0x778899 }) // AIR THEME: Light slate gray trunk
   );
   trunk.position.y = trunkH / 2;
   g.add(trunk);
 
-  const canopyMat = new THREE.MeshStandardMaterial({ color: 0x8f6a4a }); // Burnt orange canopy for fire theme
+  const canopyMat = new THREE.MeshStandardMaterial({ color: 0xadd8e6 }); // AIR THEME: Light blue canopy (zephyr)
   const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.8, 12, 12), canopyMat);
   const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.6, 12, 12), canopyMat);
   const s3 = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 12), canopyMat);
