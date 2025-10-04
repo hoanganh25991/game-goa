@@ -1759,11 +1759,11 @@ function animate() {
 
       // Boost orb/light intensity based on movement and a small flicker
       const flick = Math.sin(tnow * 10) * 0.2;
-      if (ud2.fireOrb && ud2.fireOrb.material) {
-        ud2.fireOrb.material.emissiveIntensity = 2.1 + speed * 0.6 + flick;
+      if (ud2.windOrb && ud2.windOrb.material) {
+        ud2.windOrb.material.emissiveIntensity = 2.1 + speed * 0.6 + flick;
       }
-      if (ud2.leftFireOrb && ud2.leftFireOrb.material) {
-        ud2.leftFireOrb.material.emissiveIntensity = 1.9 + speed * 0.5 + flick * 0.8;
+      if (ud2.leftWindOrb && ud2.leftWindOrb.material) {
+        ud2.leftWindOrb.material.emissiveIntensity = 1.9 + speed * 0.5 + flick * 0.8;
       }
       if (ud2.handLight) ud2.handLight.intensity = 1.2 + speed * 0.8;
       if (ud2.leftHandLight) ud2.leftHandLight.intensity = 1.0 + speed * 0.7;

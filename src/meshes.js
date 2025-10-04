@@ -62,7 +62,7 @@ export function createGoTMesh() {
   cloak.rotation.x = Math.PI;
   body.add(cloak);
 
-  // Right hand fire (no weapon)
+  // Right hand wind orb (no weapon)
   const arm = new THREE.Mesh(
     new THREE.CapsuleGeometry(0.14, 0.6, 6, 10),
     new THREE.MeshStandardMaterial({ color: COLOR.midFire, emissive: 0x5a2a0a, roughness: 0.55 })
@@ -81,29 +81,29 @@ export function createGoTMesh() {
   leftHandAnchor.position.set(-0.85, 1.15, 0.25);
   root.add(leftHandAnchor);
 
-  // Left hand fire orb + light (for FP two-hands effect)
-  const leftFireOrb = new THREE.Mesh(
+  // Left hand wind orb + light (for FP two-hands effect)
+  const leftWindOrb = new THREE.Mesh(
     new THREE.IcosahedronGeometry(0.2, 0),
-    new THREE.MeshStandardMaterial({ color: COLOR.fire, emissive: 0xffa02d, emissiveIntensity: 2.0, roughness: 0.15, metalness: 0.1 })
+    new THREE.MeshStandardMaterial({ color: COLOR.wind, emissive: 0x87ceeb, emissiveIntensity: 2.0, roughness: 0.15, metalness: 0.1 })
   );
-  leftHandAnchor.add(leftFireOrb);
-  const leftHandLight = new THREE.PointLight(0xffb366, 1.0, 18, 2);
+  leftHandAnchor.add(leftWindOrb);
+  const leftHandLight = new THREE.PointLight(0xc8f0ff, 1.0, 18, 2);
   leftHandAnchor.add(leftHandLight);
 
-  const fireOrb = new THREE.Mesh(
+  const windOrb = new THREE.Mesh(
     new THREE.IcosahedronGeometry(0.2, 0),
-    new THREE.MeshStandardMaterial({ color: COLOR.fire, emissive: 0xffa02d, emissiveIntensity: 2.2, roughness: 0.15, metalness: 0.1 })
+    new THREE.MeshStandardMaterial({ color: COLOR.wind, emissive: 0x87ceeb, emissiveIntensity: 2.2, roughness: 0.15, metalness: 0.1 })
   );
-  handAnchor.add(fireOrb);
+  handAnchor.add(windOrb);
 
-  const handLight = new THREE.PointLight(0xffb366, 1.3, 20, 2);
+  const handLight = new THREE.PointLight(0xc8f0ff, 1.3, 20, 2);
   handAnchor.add(handLight);
   // expose for idle pulse control
   root.userData.handLight = handLight;
-  root.userData.fireOrb = fireOrb;
+  root.userData.windOrb = windOrb;
   // expose left-hand VFX too
   root.userData.leftHandLight = leftHandLight;
-  root.userData.leftFireOrb = leftFireOrb;
+  root.userData.leftWindOrb = leftWindOrb;
 
   // Left arm (symmetric)
   const armL = new THREE.Mesh(

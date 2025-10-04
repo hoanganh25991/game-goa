@@ -48,7 +48,7 @@
     ]
   },
   "hero": {
-    "title": "God of Fire",
+    "title": "God of Air",
     "skills": "Skills",
     "tabs": {
       "info": "Info",
@@ -91,17 +91,17 @@
     "no": "No"
   },
   "intro": {
-    "tagline": "The fire god awakens."
+    "tagline": "The wind god awakens."
   },
   "flash": {
-    "title": "Loading Fire God — Always Peak",
-    "desc": "Preparing fiery experience…",
+    "title": "Loading Wind God — Always Peak",
+    "desc": "Preparing tempestuous experience…",
     "note": "Loading modules…",
-    "motto": "Fire God — Always Peak"
+    "motto": "Wind God — Always Peak"
   },
   "start": {
-    "title": "Journey of the Fire God",
-    "story": "The world has slipped into shadow. Waking phantoms roam the land; only one god can summon the flames again. Lead GoF — the fire god — through wild forests, ruined villages and battlefields, slaying hordes of creatures and restoring order."
+    "title": "Journey of the Wind God",
+    "story": "The world has slipped into shadow. Waking phantoms roam the land; only one god can summon the winds again. Lead GoA — the wind god — through wild forests, ruined villages and battlefields, slaying hordes of creatures and restoring order."
   },
   "guide": {
     "button": "👋 Guide",

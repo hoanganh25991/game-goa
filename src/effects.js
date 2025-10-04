@@ -239,8 +239,8 @@ export class EffectsManager {
     return this.generateWindStream(from, to, color, life, segments, amplitude);
   }
 
-  // Auto-scaling multi-pass fire stream for thickness by distance (flamethrower/continuous fire)
-  spawnFireStreamAuto(from, to, color = COLOR.fire, life = 0.12) {
+  // Auto-scaling multi-pass wind stream for thickness by distance (wind beam/continuous air flow)
+  spawnWindStreamAuto(from, to, color = COLOR.wind, life = 0.12) {
     const dir = to.clone().sub(from);
     const length = dir.length() || 1;
     const normal = new THREE.Vector3(-dir.z, 0, dir.x).normalize();
@@ -250,20 +250,20 @@ export class EffectsManager {
     const seg = Math.max(6, Math.round(segments * (this.quality === "low" ? 0.5 : (this.quality === "medium" ? 0.75 : 1))));
     const amplitude = Math.min(1.0, 0.25 + length * 0.02);
 
-    // FIRE EFFECT: Gradient from yellow core to orange-red edges
-    const fireColors = [
-      0xffff00,  // Bright yellow core
-      0xffaa00,  // Yellow-orange
-      0xff6600,  // Orange
-      0xff4500,  // Orange-red outer
+    // AIR EFFECT: Gradient from bright cyan core to pale blue edges
+    const windColors = [
+      0xc8f0ff,  // Bright cyan core
+      0xadd8e6,  // Light blue
+      0x87ceeb,  // Sky blue
+      0xb0e0e6,  // Powder blue outer
     ];
 
     const countCap = this.quality === "low" ? 2 : (this.quality === "medium" ? 3 : 4);
-    const passes = Math.min(countCap, fireColors.length);
+    const passes = Math.min(countCap, windColors.length);
 
     for (let n = 0; n < passes; n++) {
       const pts = [];
-      const spreadMult = n * 0.2; // Each pass spreads wider for volumetric fire
+      const spreadMult = n * 0.2; // Each pass spreads wider for volumetric wind
       
       for (let i = 0; i <= seg; i++) {
         const t = i / segments;
@@ -272,7 +272,7 @@ export class EffectsManager {
         const amp = Math.sin(Math.PI * t) * amplitude * (0.6 + spreadMult);
         const wavePhase = t * Math.PI * 2 + n * 0.5 + Date.now() * 0.008;
         const wave = Math.sin(wavePhase) * amplitude * (0.4 + spreadMult);
-        // Add random turbulence for fire chaos
+        // Add random turbulence for wind flow
         const turbulence = (Math.random() - 0.5) * amplitude * (0.3 + spreadMult);
         const j1 = this._tmpVecA.copy(normal).multiplyScalar(wave * (0.9 + n * 0.1) + turbulence);
         const j2 = this._tmpVecC.copy(up).multiplyScalar((Math.random() * 2 - 1) * amp * 0.5);
@@ -280,10 +280,10 @@ export class EffectsManager {
         pts.push(pTmp.clone());
       }
       const g = new THREE.BufferGeometry().setFromPoints(pts);
-      const fireColor = fireColors[n];
+      const windColor = windColors[n];
       const opacity = n === 0 ? 0.9 : Math.max(0.4, (0.75 - n * 0.15));
       const m = new THREE.LineBasicMaterial({ 
-        color: normalizeColor(fireColor), 
+        color: normalizeColor(windColor), 
         transparent: true, 
         opacity,
         linewidth: 2
@@ -310,6 +310,11 @@ export class EffectsManager {
       const lifeMul = this.quality === "low" ? 0.7 : (this.quality === "medium" ? 0.85 : 1);
       this.queue.push({ obj: l2, until: now() + life * lifeMul * (0.7 + Math.random() * 0.5) * FX.timeScale, fade: true, mat: m2 });
     }
+  }
+
+  // Legacy alias for backward compatibility
+  spawnFireStreamAuto(from, to, color = COLOR.wind, life = 0.12) {
+    return this.spawnWindStreamAuto(from, to, color, life);
   }
 
   // Turbulent wind path with multiple passes for chaotic air flow
