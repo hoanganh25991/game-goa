@@ -46,17 +46,24 @@ The complete transformation of the game from "God of Fire" to "God of Air" theme
   - Renamed all effect methods to air theme (e.g., spawnFireStream → generateWindStream)
   - Updated particle colors from fire tones to air tones
   - Changed comments from "fire embers" to "air particles"
+  - Renamed spawnFireStreamAuto → spawnWindStreamAuto with air color gradients
+  - Updated hardcoded fire colors (0xffaa00, 0xff6600) to air colors (0xc8f0ff, 0x87ceeb)
   - Maintained backward compatibility aliases for old method names
 
 ### 4. Localization Files
 - ✅ **src/locales/en.json**
   - Updated all 18 skill names and descriptions
   - Changed skill type descriptions (e.g., "fire image" → "air image")
-  - Updated UI text references
+  - Updated hero title: "God of Fire" → "God of Air"
+  - Updated intro tagline: "The fire god awakens" → "The wind god awakens"
+  - Updated flash screen: "Loading Fire God" → "Loading Wind God"
+  - Updated start story: "fire god" → "wind god", "flames" → "winds", "GoF" → "GoA"
 
 - ✅ **src/locales/vi.json**
   - Updated all Vietnamese translations for skills
-  - Changed "Thần Lửa" to "Phong Thần"
+  - Changed hero title: "Hoả Thần" → "Phong Thần"
+  - Updated intro tagline: "Thần lửa thức tỉnh" → "Phong thần thức tỉnh"
+  - Updated flash screen: "Đang tải Thần Lửa" → "Đang tải Phong Thần"
   - Updated story text from fire to wind theme
 
 ### 5. CSS Files (12 Files Transformed)
@@ -107,13 +114,23 @@ The complete transformation of the game from "God of Fire" to "God of Air" theme
 
 - ✅ **src/main.js**
   - Updated header comment from "GoF RPG" to "GoA RPG"
+  - Changed selection ring color from COLOR.fire to COLOR.air
+  - Updated windOrb and leftWindOrb references (was fireOrb/leftFireOrb)
 
 - ✅ **src/i18n.js**
   - Updated header comment from "GoF RPG" to "GoA RPG"
   - Changed storage key from "gof.lang" to "goa.lang"
 
+- ✅ **src/loadout.js**
+  - Updated comment from "fire_loadout" to "air_loadout"
+  - Changed storage key from fireLoadout to airLoadout
+
 - ✅ **src/meshes.js**
   - Updated comments from "GoF character" to "GoA character"
+  - Changed hand orb comments from "fire orb" to "wind orb"
+  - Updated orb materials to use COLOR.wind instead of COLOR.fire
+  - Changed hand light colors from orange (0xffb366) to cyan (0xc8f0ff)
+  - Updated userData references: fireOrb → windOrb, leftFireOrb → leftWindOrb
 
 - ✅ **README.md**
   - Updated title from "GoF RPG" to "GoA RPG"
