@@ -277,17 +277,18 @@ export class Enemy extends Entity {
     else if (r < eliteChance) tier = "elite";
     else if (r < toughChance) tier = "tough";
 
+    // AIR THEME: Enemy colors use dark slate and storm cloud tones
     const TIER_COLOR = {
-      normal: COLOR.enemyDark,
-      tough: 0xff8a50,
-      elite: 0xffd86a,
-      boss: 0xffeb99,
+      normal: COLOR.enemyDark,      // Dark slate (from constants)
+      tough: 0x5a7a8a,              // Storm blue-gray
+      elite: 0x708090,              // Slate gray
+      boss: 0x8ba3b5,               // Light steel blue
     };
     const TIER_EYE = {
-      normal: 0x550000,
-      tough: 0xff5500,
-      elite: 0xffaa00,
-      boss: 0xffee88,
+      normal: 0x4a90b8,             // Deep sky blue (darkAir)
+      tough: 0x87ceeb,              // Sky blue
+      elite: 0xadd8e6,              // Light blue
+      boss: 0xc8f0ff,               // Pale cyan (air)
     };
 
     const mesh = createEnemyMesh({ color: TIER_COLOR[tier], eyeEmissive: TIER_EYE[tier] });

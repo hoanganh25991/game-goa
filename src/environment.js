@@ -419,16 +419,16 @@ export function initEnvironment(scene, options = {}) {
   // (structures were moved to src/environment/structures.js - handled above)
 
   // ----------------
-  // Water pool (optional)
+  // Water pool (optional) - AIR THEME: Misty cloud pool
   // ----------------
   if (cfg.enableWater) {
     const geo = new THREE.CircleGeometry(cfg.waterRadius, 64);
     const mat = new THREE.MeshStandardMaterial({
-      color: 0xff4500,
-      metalness: 0.35,
-      roughness: 0.35,
+      color: 0xb0e0e6,  // Powder blue - misty air pool
+      metalness: 0.15,
+      roughness: 0.25,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.7,
     });
     water = new THREE.Mesh(geo, mat);
     water.rotation.x = -Math.PI / 2;
@@ -485,7 +485,7 @@ export function initEnvironment(scene, options = {}) {
     // simple water shimmer: slightly change rotation/scale or material roughness
     if (water && water.material) {
       const m = water.material;
-      m.emissive = m.emissive || new THREE.Color(0x8b0000);
+      m.emissive = m.emissive || new THREE.Color(0x87ceeb);  // Sky blue emissive for air pool
       m.emissiveIntensity = 0.02 + Math.sin(t * 0.8) * 0.02;
       // gentle animated offset if material map exists
       if (m.map) {

@@ -222,19 +222,19 @@ export function createGoTMesh() {
   return root;
 }
 
- // Enemy body with single eye detail
+ // Enemy body with single eye detail - AIR THEME
  export function createEnemyMesh(options = {}) {
    const color = options.color !== undefined ? options.color : COLOR.enemyDark;
-   const eyeEmissive = options.eyeEmissive !== undefined ? options.eyeEmissive : 0x550000;
+   const eyeEmissive = options.eyeEmissive !== undefined ? options.eyeEmissive : 0x4a90b8;  // Deep sky blue
 
    const geo = new THREE.CapsuleGeometry(0.6, 0.8, 4, 10);
-   const mat = new THREE.MeshStandardMaterial({ color: color, emissive: 0x2a0a0a, roughness: 0.7 });
+   const mat = new THREE.MeshStandardMaterial({ color: color, emissive: 0x1a252f, roughness: 0.7 });  // Dark slate emissive
    const mesh = new THREE.Mesh(geo, mat);
    mesh.castShadow = true;
 
    const eye = new THREE.Mesh(
      new THREE.SphereGeometry(0.18, 12, 12),
-     new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: eyeEmissive })
+     new THREE.MeshStandardMaterial({ color: 0xf0f8ff, emissive: eyeEmissive })  // Alice blue eye
    );
    eye.position.set(0, 1.2, 0.45);
    mesh.add(eye);
@@ -328,19 +328,19 @@ export function createPortalMesh(color = COLOR.portal) {
   return { group, ring, swirl, glow };
 }
 
-// Simple house composed of a base and roof
+// Simple house composed of a base and roof - AIR THEME: Wind-carved stone structures
 export function createHouse() {
   const house = new THREE.Group();
   const base = new THREE.Mesh(
     new THREE.BoxGeometry(6, 3, 6),
-    new THREE.MeshStandardMaterial({ color: 0x5c2515 })
+    new THREE.MeshStandardMaterial({ color: 0xb0c4de })  // Light steel blue - airy stone
   );
   base.position.y = 1.5;
   house.add(base);
 
   const roof = new THREE.Mesh(
     new THREE.ConeGeometry(4.5, 2.5, 4),
-    new THREE.MeshStandardMaterial({ color: 0x3e1f0a })
+    new THREE.MeshStandardMaterial({ color: 0x778899 })  // Light slate gray - wind-swept roof
   );
   roof.position.y = 4.1;
   roof.rotation.y = Math.PI / 4;
