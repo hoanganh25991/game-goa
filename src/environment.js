@@ -81,15 +81,15 @@ export function initEnvironment(scene, options = {}) {
   scene.add(root);
   const rng = createSeededRNG(cfg.seed);
 
-  // atmospheric fog tuned for fire/volcanic theme
-  scene.fog = scene.fog || new THREE.FogExp2(0x1a0a05, 0.0009);
+  // atmospheric fog tuned for air/wind theme
+  scene.fog = scene.fog || new THREE.FogExp2(0x0a0f1a, 0.0009);
 
-  // Ambient & directional light to match fire / volcanic theme (complements existing lights)
-  const ambient = new THREE.AmbientLight(0x331a0f, 0.68);
+  // Ambient & directional light to match air / wind theme (complements existing lights)
+  const ambient = new THREE.AmbientLight(0x1a2a3f, 0.68);
   root.add(ambient);
 
-  // warm directional light to enhance fire ambiance (soft)
-  const sun = new THREE.DirectionalLight(0xffaa66, 0.36);
+  // cool directional light to enhance air ambiance (soft)
+  const sun = new THREE.DirectionalLight(0xc8f0ff, 0.36);
   sun.position.set(60, 80, -40);
   sun.castShadow = false;
   root.add(sun);
@@ -150,10 +150,10 @@ export function initEnvironment(scene, options = {}) {
     g.add(trunk);
 
     const foliageGeo = new THREE.ConeGeometry(h * 0.6, h * 0.9, 8);
-    // shift foliage color toward burnt orange/red to match fire theme
-    const hueBase = 0.05 + (Math.random() - 0.5) * 0.04;
+    // shift foliage color toward cool blue/cyan to match air theme
+    const hueBase = 0.55 + (Math.random() - 0.5) * 0.04;
     const foliageMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color().setHSL(hueBase, 0.65 + Math.random() * 0.15, 0.25 + Math.random() * 0.08)
+      color: new THREE.Color().setHSL(hueBase, 0.45 + Math.random() * 0.15, 0.35 + Math.random() * 0.08)
     });
     const foliage = new THREE.Mesh(foliageGeo, foliageMat);
     foliage.position.y = h * 0.9;

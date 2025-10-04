@@ -238,21 +238,21 @@
   margin: 6px 0;
 }
 
-/* Buttons / flags in system screens: use game dark theme glass with fire accent */
+/* Buttons / flags in system screens: use game dark theme glass with air accent */
 .system-screen .primary,
 .system-screen .secondary,
 .system-screen .flag {
-  border-color: var(--border-orange);
-  background: linear-gradient(180deg, rgba(40, 20, 10, 0.9), rgba(30, 15, 8, 0.85));
-  color: var(--text-warm);
-  box-shadow: var(--shadow-medium), inset 0 0 0 1px var(--border-orange-subtle);
+  border-color: var(--border-cyan);
+  background: linear-gradient(180deg, rgba(15, 25, 40, 0.85), rgba(10, 18, 30, 0.8));
+  color: var(--text-cool);
+  box-shadow: var(--shadow-medium), inset 0 0 0 1px var(--border-cyan-subtle);
 }
 
-/* Accent highlights for interactive elements (use yellow for primary) */
+/* Accent highlights for interactive elements (use sky blue for primary) */
 .system-screen .primary,
 .system-screen .flag {
-  outline-color: var(--theme-yellow);
-  box-shadow: var(--shadow-medium), 0 0 12px rgba(255, 217, 74, 0.2);
+  outline-color: var(--theme-sky);
+  box-shadow: var(--shadow-medium), 0 0 12px rgba(135, 206, 235, 0.2);
 }
 
 /* Unified hover/active states */

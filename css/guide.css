@@ -21,11 +21,11 @@
 
 .guide-focus {
   position: absolute;
-  border: 3px solid var(--theme-light-orange);
+  border: 3px solid var(--theme-light-cyan);
   border-radius: 12px;
   box-shadow:
-    0 0 0 4px rgba(255, 217, 74, 0.25),
-    0 0 22px rgba(255, 217, 74, 0.35),
+    0 0 0 4px rgba(135, 206, 235, 0.25),
+    0 0 22px rgba(135, 206, 235, 0.35),
     0 12px 36px rgba(0, 0, 0, 0.45);
   pointer-events: none;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -53,7 +53,7 @@
 .guide-tooltip {
   position: absolute;
   background: linear-gradient(135deg, #1a2332 0%, #0a0e1a 100%);
-  border: 3px solid rgba(255, 107, 53, 0.5);
+  border: 3px solid rgba(135, 206, 235, 0.5);
   border-radius: 16px;
   padding: 20px;
   max-width: 350px;
@@ -84,7 +84,7 @@
 .guide-tooltip-title {
   font-size: 20px;
   font-weight: bold;
-  color: var(--theme-light-orange);
+  color: var(--theme-light-cyan);
 }
 
 .guide-close {
@@ -146,15 +146,15 @@
 }
 
 #guideNext {
-  background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 100%);
+  background: linear-gradient(135deg, #87ceeb 0%, #c8f0ff 100%);
   border: 2px solid rgba(255, 255, 255, 0.2);
   color: #fff;
 }
 
 #guideNext:hover {
-  background: linear-gradient(135deg, #ff8c42 0%, #ffa552 100%);
+  background: linear-gradient(135deg, #c8f0ff 0%, #e0f7ff 100%);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.4);
+  box-shadow: 0 4px 12px rgba(135, 206, 235, 0.4);
 }
 
 #guideNext:disabled {

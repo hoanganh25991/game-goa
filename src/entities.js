@@ -89,8 +89,8 @@ export class Player extends Entity {
     this.defensePct = 0;
     this.defenseUntil = 0;
 
-    // Fire light glow on the character (updated for fire theme)
-    const light = new THREE.PointLight(0xffb366, 1.2, 45, 2);
+    // Air light glow on the character (updated for air theme)
+    const light = new THREE.PointLight(0xc8f0ff, 1.2, 45, 2);
     light.position.set(0, 3.5, 0);
     mesh.add(light);
     // Load persisted level (if any) and apply stats

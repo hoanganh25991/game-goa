@@ -57,7 +57,7 @@
   margin: 0 0 8px 0;
   font-size: 28px;
   font-weight: 800;
-  color: var(--theme-orange);
+  color: var(--theme-sky);
   letter-spacing: 0.6px;
 }
 .flash .flash-desc{
@@ -78,8 +78,8 @@
 .flash .progress .bar{
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--theme-yellow), #ffd14d);
-  box-shadow: 0 6px 18px rgba(255,220,70,0.12), inset 0 -4px 12px rgba(255,255,255,0.12);
+  background: linear-gradient(90deg, var(--theme-sky), #87ceeb);
+  box-shadow: 0 6px 18px rgba(135,206,235,0.12), inset 0 -4px 12px rgba(255,255,255,0.12);
   transition: width 120ms linear;
 }
 
@@ -100,7 +100,7 @@
   margin: 0 0 8px 0;
   font-size: clamp(20px, 5.5vw, 28px);
   font-weight: 800;
-  color: var(--theme-orange);
+  color: var(--theme-sky);
   letter-spacing: 0.6px;
 }
 .start-screen p{
