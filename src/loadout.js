@@ -4,7 +4,7 @@
  * Helpers for persisting and resolving the player's chosen 4-skill loadout.
  *
  * Responsibilities:
- * - Save / load a simple array of 4 skill id strings to localStorage ("fire_loadout")
+ * - Save / load a simple array of 4 skill id strings to localStorage ("air_loadout")
  * - Validate saved data and gracefully fallback to defaults
  * - Resolve a final runtime loadout (array of 4 valid skill ids) given the SKILL_POOL
  *
@@ -14,7 +14,7 @@
 
 import { STORAGE_KEYS } from "./constants.js";
 
-const STORAGE_KEY = STORAGE_KEYS.fireLoadout;
+const STORAGE_KEY = STORAGE_KEYS.airLoadout;
 
 /**
  * Save a loadout (array of skill id strings) to localStorage.

@@ -976,7 +976,7 @@ const aimPreview = null;
 
 const attackPreview = null;
 
-const selectionRing = createGroundRing(0.9, 1.05, COLOR.fire, 0.55);
+const selectionRing = createGroundRing(0.9, 1.05, COLOR.air, 0.55);
 selectionRing.visible = true;
 effects.indicators.add(selectionRing);
 
@@ -2109,8 +2109,8 @@ function updatePlayer(dt) {
   // Idle glow pulse and brief brace squash
   const ud = player.mesh.userData || {};
   if (ud.handLight) ud.handLight.intensity = 1.2 + Math.sin((player.idlePhase || 0) * 2.2) * 0.22;
-  if (ud.fireOrb && ud.fireOrb.material) {
-    ud.fireOrb.material.emissiveIntensity = 2.2 + Math.sin((player.idlePhase || 0) * 2.2) * 0.35;
+  if (ud.windOrb && ud.windOrb.material) {
+    ud.windOrb.material.emissiveIntensity = 2.2 + Math.sin((player.idlePhase || 0) * 2.2) * 0.35;
   }
   if (player.braceUntil && now() < player.braceUntil) {
     const n = Math.max(0, (player.braceUntil - now()) / 0.18);
@@ -2337,7 +2337,7 @@ function updateIndicators(dt) {
     selectionRing.visible = true;
     const p = selectedUnit.pos();
     selectionRing.position.set(p.x, 0.02, p.z);
-    const col = selectedUnit.team === "enemy" ? 0xff6060 : COLOR.fire;
+    const col = selectedUnit.team === "enemy" ? 0xff6060 : COLOR.air;
     selectionRing.material.color.setHex(col);
   } else {
     selectionRing.visible = false;
