@@ -2337,7 +2337,7 @@ function updateIndicators(dt) {
     selectionRing.visible = true;
     const p = selectedUnit.pos();
     selectionRing.position.set(p.x, 0.02, p.z);
-    const col = selectedUnit.team === "enemy" ? 0xff6060 : COLOR.air;
+    const col = selectedUnit.team === "enemy" ? COLOR.darkAir : COLOR.air;
     selectionRing.material.color.setHex(col);
   } else {
     selectionRing.visible = false;
