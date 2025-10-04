@@ -4,7 +4,7 @@ import { now } from "./utils.js";
 import { handWorldPos, leftHandWorldPos } from "./entities.js";
 
 // Normalize color inputs from various formats ("0x66ffc2", "#66ffc2", 0x66ffc2, 6750146)
-function normalizeColor(c, fallback = COLOR.fire) {
+function normalizeColor(c, fallback = COLOR.air) {
   try {
     if (typeof c === "number" && Number.isFinite(c)) return c >>> 0;
     if (typeof c === "string") {
@@ -41,7 +41,7 @@ export class EffectsManager {
     this.quality =
       (opts && opts.quality) ||
       (typeof localStorage !== "undefined"
-        ? (JSON.parse(localStorage.getItem("gof.renderPrefs") || "{}").quality || "high")
+        ? (JSON.parse(localStorage.getItem("goa.renderPrefs") || "{}").quality || "high")
         : "high");
 
     this.transient = new THREE.Group();
@@ -63,7 +63,7 @@ export class EffectsManager {
   }
 
   // ----- Indicator helpers -----
-  spawnMovePing(point, color = COLOR.fire) {
+  spawnMovePing(point, color = COLOR.air) {
     const ring = createGroundRing(0.6, 0.85, color, 0.8);
     ring.position.set(point.x, 0.02, point.z);
     this.indicators.add(ring);
@@ -90,9 +90,9 @@ export class EffectsManager {
   }
 
   // ----- Projectile helpers -----
-  // Fireball projectile that travels from source to target with trail
-  spawnFireball(from, to, opts = {}) {
-    const color = opts.color || COLOR.fire;
+  // Air spear projectile that travels from source to target with vortex trail
+  launchAirSpear(from, to, opts = {}) {
+    const color = opts.color || COLOR.air;
     const size = opts.size || 0.4;
     const speed = opts.speed || 20;
     const trail = opts.trail !== false;
@@ -101,47 +101,52 @@ export class EffectsManager {
     const distance = dir.length();
     const travelTime = distance / speed;
     
-    // Create fireball sphere with glowing material
-    const fireballGeo = new THREE.SphereGeometry(size, 12, 12);
-    const fireballMat = new THREE.MeshBasicMaterial({ 
+    // Create air spear with cylindrical vortex geometry
+    const spearGeo = new THREE.SphereGeometry(size, 12, 12);
+    const spearMat = new THREE.MeshBasicMaterial({ 
       color: normalizeColor(color), 
       transparent: true, 
-      opacity: 0.95 
+      opacity: 0.7 
     });
-    const fireball = new THREE.Mesh(fireballGeo, fireballMat);
-    fireball.position.copy(from);
+    const spear = new THREE.Mesh(spearGeo, spearMat);
+    spear.position.copy(from);
     
-    // Add outer glow layer
-    const glowGeo = new THREE.SphereGeometry(size * 1.4, 12, 12);
-    const glowMat = new THREE.MeshBasicMaterial({ 
-      color: 0xffaa00, 
+    // Add outer swirl layer for wind effect
+    const swirlGeo = new THREE.SphereGeometry(size * 1.4, 12, 12);
+    const swirlMat = new THREE.MeshBasicMaterial({ 
+      color: 0xadd8e6, 
       transparent: true, 
-      opacity: 0.4 
+      opacity: 0.3 
     });
-    const glow = new THREE.Mesh(glowGeo, glowMat);
-    fireball.add(glow);
+    const swirl = new THREE.Mesh(swirlGeo, swirlMat);
+    spear.add(swirl);
     
-    this.transient.add(fireball);
+    this.transient.add(spear);
     
     const startTime = now();
     this.queue.push({
-      obj: fireball,
+      obj: spear,
       until: startTime + travelTime * FX.timeScale,
       projectile: true,
       from: from.clone(),
       to: to.clone(),
       startTime,
       travelTime,
-      mat: fireballMat,
-      glowMat,
+      mat: spearMat,
+      glowMat: swirlMat,
       trail,
       trailColor: color,
       onComplete: opts.onComplete
     });
   }
+  
+  // Legacy alias for compatibility
+  spawnFireball(from, to, opts = {}) {
+    return this.launchAirSpear(from, to, opts);
+  }
 
   // ----- Beam helpers -----
-  spawnBeam(from, to, color = COLOR.fire, life = 0.12) {
+  castZephyrSurge(from, to, color = COLOR.air, life = 0.12) {
     // Avoid allocating temporary vectors for simple two-point lines by reusing instance temps.
     const p0 = this._tmpVecA.copy(from);
     const p1 = this._tmpVecB.copy(to);
@@ -152,20 +157,25 @@ export class EffectsManager {
     const lifeMul = this.quality === "low" ? 0.7 : (this.quality === "medium" ? 0.85 : 1);
     this.queue.push({ obj: line, until: now() + life * lifeMul * FX.timeScale, fade: true, mat: material });
   }
+  
+  // Legacy alias
+  spawnBeam(from, to, color = COLOR.air, life = 0.12) {
+    return this.castZephyrSurge(from, to, color, life);
+  }
 
-  // Fire stream/flamethrower beam with flickering flames (for continuous fire effects)
-  spawnFireStream(from, to, color = COLOR.fire, life = 0.12, segments = 10, amplitude = 0.6) {
+  // Wind stream beam with flowing air currents (for continuous wind effects)
+  generateWindStream(from, to, color = COLOR.air, life = 0.12, segments = 10, amplitude = 0.6) {
     // Use temporaries to compute dir/normal/up without allocations.
     const dir = this._tmpVecA.copy(to).sub(this._tmpVecB.copy(from));
     const normal = this._tmpVecC.set(-dir.z, 0, dir.x).normalize();
     const up = this._tmpVecD.set(0, 1, 0);
     const length = dir.length() || 1;
 
-    // FIRE EFFECT: Multiple thick passes with gradient colors (yellow core, orange-red edges)
-    const fireColors = [
-      0xffff00,  // Bright yellow core
-      0xffa500,  // Orange middle
-      0xff4500,  // Orange-red outer
+    // AIR EFFECT: Multiple passes with gradient colors (white core, pale blue edges)
+    const airColors = [
+      0xffffff,  // Bright white core
+      0xc8f0ff,  // Pale cyan middle
+      0x87ceeb,  // Sky blue outer
     ];
     
     const passes = this.quality === "low" ? 2 : (this.quality === "medium" ? 3 : 4);
@@ -177,12 +187,12 @@ export class EffectsManager {
       
       for (let i = 0; i <= seg; i++) {
         const t = i / segments;
-        // build point into a temp vector - smoother curve for fire stream
+        // build point into a temp vector - smoother curve for wind stream
         const pTmp = this._tmpVecE.copy(from).lerp(this._tmpVecB.copy(to), t);
-        // Wavy fire pattern with turbulence
+        // Wavy wind pattern with turbulence
         const amp = Math.sin(Math.PI * t) * amplitude * (0.3 + spreadMult);
         const waveOffset = Math.sin(t * Math.PI * 3 + Date.now() * 0.01 + pass * 0.5) * amplitude * (0.2 + spreadMult);
-        // Add turbulence for organic fire look
+        // Add turbulence for organic wind look
         const turbulence = (Math.random() - 0.5) * amplitude * (0.4 + spreadMult);
         const j1 = this._tmpVecA.copy(normal).multiplyScalar(waveOffset + turbulence);
         const j2 = this._tmpVecC.copy(up).multiplyScalar((Math.random() * 2 - 1) * amp * 0.6);
@@ -191,14 +201,14 @@ export class EffectsManager {
       }
 
       const geometry = new THREE.BufferGeometry().setFromPoints(points);
-      const colorIdx = Math.min(pass, fireColors.length - 1);
-      const fireColor = fireColors[colorIdx];
-      const opacity = pass === 0 ? 0.9 : (0.7 - pass * 0.15);
+      const colorIdx = Math.min(pass, airColors.length - 1);
+      const airColor = airColors[colorIdx];
+      const opacity = pass === 0 ? 0.6 : (0.4 - pass * 0.1); // More transparent for air
       const material = new THREE.LineBasicMaterial({ 
-        color: normalizeColor(fireColor), 
+        color: normalizeColor(airColor), 
         transparent: true, 
         opacity: opacity,
-        linewidth: 2 // Thicker lines for fire
+        linewidth: 2
       });
       const line = new THREE.Line(geometry, material);
       this.transient.add(line);
@@ -206,22 +216,27 @@ export class EffectsManager {
       this.queue.push({ obj: line, until: now() + life * lifeMul * FX.timeScale, fade: true, mat: material });
     }
 
-    // Fire embers and sparks rising upward
-    const emberCount = this.quality === "low" ? 2 : (this.quality === "medium" ? 4 : 6);
-    for (let i = 0; i < emberCount; i++) {
+    // Air particles and mist drifting
+    const particleCount = this.quality === "low" ? 2 : (this.quality === "medium" ? 4 : 6);
+    for (let i = 0; i < particleCount; i++) {
       const t = Math.random();
-      const emberPos = from.clone().lerp(to, t);
-      // Embers rise and drift
-      const emberEnd = emberPos.clone().add(up.clone().multiplyScalar(0.5 + Math.random() * 1.5));
-      emberEnd.add(normal.clone().multiplyScalar((Math.random() - 0.5) * 0.8));
-      const g2 = new THREE.BufferGeometry().setFromPoints([emberPos, emberEnd]);
-      const emberColor = Math.random() > 0.5 ? 0xffaa00 : 0xff6600;
-      const m2 = new THREE.LineBasicMaterial({ color: normalizeColor(emberColor), transparent: true, opacity: 0.7 });
+      const particlePos = from.clone().lerp(to, t);
+      // Particles drift and swirl
+      const particleEnd = particlePos.clone().add(up.clone().multiplyScalar(0.5 + Math.random() * 1.5));
+      particleEnd.add(normal.clone().multiplyScalar((Math.random() - 0.5) * 0.8));
+      const g2 = new THREE.BufferGeometry().setFromPoints([particlePos, particleEnd]);
+      const particleColor = Math.random() > 0.5 ? 0xc8f0ff : 0xadd8e6;
+      const m2 = new THREE.LineBasicMaterial({ color: normalizeColor(particleColor), transparent: true, opacity: 0.5 });
       const l2 = new THREE.Line(g2, m2);
       this.transient.add(l2);
       const lifeMul = this.quality === "low" ? 0.7 : (this.quality === "medium" ? 0.85 : 1);
       this.queue.push({ obj: l2, until: now() + life * lifeMul * (0.8 + Math.random() * 0.4) * FX.timeScale, fade: true, mat: m2 });
     }
+  }
+  
+  // Legacy alias
+  spawnFireStream(from, to, color = COLOR.air, life = 0.12, segments = 10, amplitude = 0.6) {
+    return this.generateWindStream(from, to, color, life, segments, amplitude);
   }
 
   // Auto-scaling multi-pass fire stream for thickness by distance (flamethrower/continuous fire)

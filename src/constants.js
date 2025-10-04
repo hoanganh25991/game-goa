@@ -1,6 +1,6 @@
 import * as THREE from "../vendor/three/build/three.module.js";
 
-export const LOCAL_STORAGE_PREFIX = "gof";
+export const LOCAL_STORAGE_PREFIX = "goa";
 
 export const storageKey = (suffix, separator = ".") => {
   const suffixStr = String(suffix ?? "");
@@ -27,29 +27,29 @@ export const STORAGE_KEYS = {
   worldSeed: storageKey("worldSeed"),
   chunkPrefix: storageKey("chunk"),
   lang: storageKey("lang"),
-  fireLoadout: storageKey("fire_loadout"),
+  airLoadout: storageKey("air_loadout"),
   skillLevels: storageKey("skill_levels"),
   skillPoints: storageKey("skill_points"),
   unlockedSkills: storageKey("unlocked_skills"),
 };
 
 export const COLOR = {
-  // Fire theme colors
-  fire: 0xff4500,        // Orange-red fire
-  darkFire: 0x8b0000,    // Dark red/crimson
-  midFire: 0xff6347,     // Tomato red
-  white: 0xfff5e6,       // Warm white
-  hp: 0xff6b6b,          // Warm red for HP
-  mp: 0xff8c00,          // Dark orange for mana (fire energy)
-  xp: 0xffd700,          // Gold for XP
-  enemy: 0x4a0e0e,       // Dark burnt color for enemies
-  enemyDark: 0x2b0505,   // Very dark burnt
-  portal: 0xff1493,      // Hot pink/magenta portal
-  village: 0xffb347,     // Warm orange for village
-  lava: 0xff4500,        // Lava orange-red
-  ember: 0xffa500,       // Ember orange
-  ash: 0x696969,         // Ash gray
-  volcano: 0x8b4513,     // Volcanic brown
+  // Air theme colors - pale blues, silver whites, translucent grays
+  air: 0xc8f0ff,         // Pale cyan air
+  darkAir: 0x4a90b8,     // Deep sky blue
+  midAir: 0x87ceeb,      // Sky blue
+  white: 0xf0f8ff,       // Alice blue (airy white)
+  hp: 0xff6b6b,          // Keep red for HP (universal)
+  mp: 0x87ceeb,          // Sky blue for air energy/mana
+  xp: 0xe0f0ff,          // Pale blue-white for XP
+  enemy: 0x2c3e50,       // Dark slate for enemies
+  enemyDark: 0x1a252f,   // Very dark slate
+  portal: 0x9370db,      // Medium purple portal
+  village: 0xb0d4f1,     // Light sky blue for village
+  wind: 0xc8f0ff,        // Wind cyan
+  zephyr: 0xadd8e6,      // Light blue zephyr
+  mist: 0xd3d3d3,        // Light gray mist
+  cloud: 0xe6f2ff,       // Very pale blue cloud
 };
 
 export const WORLD = {
@@ -108,11 +108,11 @@ export const STATS_BASE = {
 };
 
 export const SKILLS = {
-  // Fire-themed skills for mass-clear gameplay.
-  Q: { name: "Flame Chain", cd: 4, mana: 20, range: 60, jumps: 8, jumpRange: 30, dmg: 120 },
-  W: { name: "Inferno Blast (AOE)", cd: 6, mana: 40, radius: 18, dmg: 220 },
-  E: { name: "Burning Aura", cd: 12, mana: 0, radius: 18, tick: 0.6, dmg: 18, duration: 12, manaPerTick: 3 },
-  R: { name: "Meteor Storm", cd: 18, mana: 70, radius: 36, strikes: 40, dmg: 90, duration: 8 },
+  // Air-themed skills for wind-based gameplay.
+  Q: { name: "Gust Chain", cd: 4, mana: 20, range: 60, jumps: 8, jumpRange: 30, dmg: 120 },
+  W: { name: "Vortex Burst (AOE)", cd: 6, mana: 40, radius: 18, dmg: 220 },
+  E: { name: "Zephyr Aura", cd: 12, mana: 0, radius: 18, tick: 0.6, dmg: 18, duration: 12, manaPerTick: 3 },
+  R: { name: "Cyclone Storm", cd: 18, mana: 70, radius: 36, strikes: 40, dmg: 90, duration: 8 },
 };
  
 // Progression and balancing knobs (tweak for desired pacing)
