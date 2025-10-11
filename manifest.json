@@ -1,8 +1,8 @@
 {
   "id": "./",
   "start_url": "./",
-  "name": "GoA RPG",
-  "short_name": "GoA",
+  "name": "Phong Thần RPG",
+  "short_name": "Phong Thần",
   "display": "fullscreen",
   "orientation": "landscape",
   "background_color": "#87ceeb",
